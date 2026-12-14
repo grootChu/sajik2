@@ -6,7 +6,7 @@
 <title>종로 사직2구역 한눈에 보기</title>
 <meta name="claude:search" content="종로 사직2구역 재개발을 휴대폰으로 한 번에 보는 안내 페이지입니다. 조감도, 사업 진행 단계 타임라인, 세대수와 주변 시세 비교, 현장 사진을 차례로 보여 주고 급매물 상담 연결로 끝납니다. 부동산 매물 안내 랜딩 페이지, 구역 소개 카드뉴스와 비슷합니다.">
 <meta property="og:title" content="종로 사직2구역 한눈에 보기 | 투미부동산">
-<meta property="og:description" content="경복궁 옆 12층 테라스 단지 · 486세대 · 진행 단계와 급매물 안내">
+<meta property="og:description" content="초급매 12억 · 프리미엄 6.9억 · 경복궁 옆 486세대 사직2구역">
 <meta property="og:image" content="img/aerial.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -14,7 +14,7 @@
    IDEA: 궁궐 담장 옆에 붙은 안내판 — 단청 녹색 판 위에 사업 단계가 새겨진 연표
    PICTURE: 첫 화면을 꽉 채운 조감도, 아래로 한 줄 진행 연표(지금 위치에 주황 점)
    COLOUR and TYPE: 소나무·단청 녹색 #17392f 주조, 한지 흰 바탕, 투미 주황 #ff7a1a 한 점 강조 / Pretendard 4단계
-   LAYOUT: 모바일 한 칼럼 — 조감도 → 숫자 3개 → 연표 → 멈춘 이유와 풀린 것 → 시세 비교 → 현장 사진 → 확인할 점 → 상담 */
+   LAYOUT: 모바일 한 칼럼 — 조감도 → 숫자 3개 → 급매물 카드 → 연표 → 멈춘 이유와 풀린 것 → 시세 비교 → 현장 사진 → 확인할 점 → 상담 */
 :root{color-scheme:light dark;
   --bg:light-dark(#fbfaf6,#0f1a16);--ink:light-dark(#1b1f1d,#eef0ea);--sub:light-dark(#5b625e,#a9b3ad);
   --pine:light-dark(#17392f,#163a2f);--pine-ink:#f3f1e8;--line:light-dark(#e3e0d6,#2a3a33);
@@ -88,6 +88,18 @@ p{margin:0 0 12px}
 .btn.line{border:1.5px solid rgba(255,255,255,.4);color:#fff}
 .who{display:flex;gap:12px;align-items:center;margin:4px 0 6px}
 .who .ph{font-size:24px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deal{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:18px 16px;box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 14%,transparent)}
+.deal .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge{background:var(--acc);color:#1b1206;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.deal .kind{font-size:14px;color:var(--sub)}
+.deal .price{font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.deal .price small{font-size:17px;color:var(--sub);font-weight:600;margin-left:4px}
+.deal dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.deal dl div{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:12px;padding:10px 8px;text-align:center}
+.deal dt{font-size:13px;color:var(--sub)}
+.deal dd{margin:2px 0 0;font-size:19px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deal dd.acc{color:var(--acc)}
+.deal .btn.main{margin-top:14px}
 .foot{font-size:13px;color:var(--sub);padding:22px max(5vw,18px) 40px}
 @media(max-width:380px){.nums{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -108,12 +120,28 @@ p{margin:0 0 12px}
     <div class="nums">
       <div class="num"><b>486세대</b><span>일반 403 · 임대 83</span></div>
       <div class="num"><b>12층</b><span>지하 2층~지상 12층 · 12개 동</span></div>
-      <div class="num"><b>15~18억대</b><span>현재 매물 가격대</span></div>
+      <div class="num"><b>12억</b><span>지금 나온 급매 · 초기투자금</span></div>
     </div>
   </div>
 </header>
 
-<section class="band">
+<section class="band" id="deal">
+  <h2>지금 나온 급매물</h2>
+  <article class="deal">
+    <div class="top"><span class="badge">초급매</span><span class="kind">단독주택 · 매매 · 종로구 사직동(사직2구역)</span></div>
+    <div class="price">12억<small>매매가</small></div>
+    <dl>
+      <div><dt>감정가</dt><dd>5.1억</dd></div>
+      <div><dt>프리미엄</dt><dd class="acc">6.9억</dd></div>
+      <div><dt>초기투자금</dt><dd>12억</dd></div>
+    </dl>
+    <p class="small" style="margin:8px 0 0">일반 매물이 15~18억대인 구역에서, 프리미엄 6억대 매물은 드물어요. 면적·대지 지분·입주권 조건은 상담 때 서류로 확인시켜 드려요.</p>
+    <a class="btn main" href="tel:01065404474">이 매물 문의 · 서교석 과장</a>
+  </article>
+  <p class="small" style="margin-top:10px">2026년 12월 3일 등록 매물이에요. 급매는 먼저 거래될 수 있어요.</p>
+</section>
+
+<section class="band" style="padding-top:0">
   <h2>지금 어디까지 왔나</h2>
   <ol class="time">
     <li class="done"><span class="d">2003.11.22</span><span class="t">추진위원회 승인</span></li>
@@ -140,9 +168,10 @@ p{margin:0 0 12px}
   <h2>옆 신축과 비교하면</h2>
   <div class="bars">
     <div class="bar"><div class="lab"><span>경희궁자이 (인근 신축)</span><b>20억대 중후반</b></div><div class="tr"><div class="fl" style="width:100%"></div></div></div>
-    <div class="bar me"><div class="lab"><span>사직2구역 매물</span><b>15억~18억대</b></div><div class="tr"><div class="fl" style="width:66%"></div></div></div>
+    <div class="bar"><div class="lab"><span>사직2구역 일반 매물</span><b>15억~18억대</b></div><div class="tr"><div class="fl" style="width:66%"></div></div></div>
+    <div class="bar me"><div class="lab"><span>이번 급매물</span><b>12억</b></div><div class="tr"><div class="fl" style="width:46%"></div></div></div>
   </div>
-  <p class="small" style="margin-top:12px">경희궁자이는 면적·동·층에 따라 다르며, 사직2구역 매물 가격은 매물 조건마다 달라요. 막대 길이는 대략적인 비교용이에요.</p>
+  <p class="small" style="margin-top:12px">경희궁자이는 면적·동·층에 따라 다르며, 사직2구역 매물은 매매가 기준이고 조합원 분담금은 별도예요. 막대 길이는 대략적인 비교용이에요.</p>
 </section>
 
 <section class="band" style="padding-top:0">
@@ -161,15 +190,15 @@ p{margin:0 0 12px}
 <section class="band" style="padding-top:0">
   <h2>사기 전에 꼭 확인할 점</h2>
   <ul class="check">
-    <li>매물마다 <b>입주권 조건과 분담금</b>이 달라요.</li>
+    <li>매물마다 <b>입주권 조건과 분담금</b>이 달라요. 이번 급매물은 감정가 5.1억 기준이라, 조합원 분양가가 정해지면 분담금을 계산해 드려요.</li>
     <li>변경인가·관리처분인가 <b>일정은 아직 확정 전</b>이에요.</li>
     <li>장기 정체 이력이 있었던 만큼, 최근 행정 절차 진행 상황을 함께 확인해 드려요.</li>
   </ul>
 </section>
 
 <section class="band cta">
-  <h2>지금 나온 급매물, 예산에 맞춰 골라 드려요</h2>
-  <p>DM에 <b>생각하시는 예산(현금)</b>만 답장해 주세요. 서교석 과장이 맞는 매물부터 보내드려요.</p>
+  <h2>12억 급매물, 먼저 보고 싶다면</h2>
+  <p>전화가 부담되면 DM에 <b>생각하시는 예산(현금)</b>만 답장해 주세요. 이 급매물과 비슷한 조건의 매물까지 서교석 과장이 골라 보내드려요.</p>
   <div class="who"><div><div class="small" style="color:#c9d0c6">사직2구역 담당 · 서교석 과장</div><div class="ph">010-6540-4474</div></div></div>
   <a class="btn main" href="tel:01065404474">전화로 바로 상담</a>
   <a class="btn line" href="https://blog.naver.com/lukykim/224511099137">사직2구역 상담 사례 글 보기</a>
